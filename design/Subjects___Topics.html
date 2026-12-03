@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subjects &amp; Topics — FocusLedger</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a8cc37c860da7814===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F6E43',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#943411',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B44B27',
+        'light-on-primary-container': '#FFEAE3',
+        'light-secondary': '#176967',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A6F0EC',
+        'light-on-secondary-container': '#206F6D',
+        'light-tertiary': '#005B74',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007594',
+        'light-on-tertiary-container': '#D8F2FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#FBDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8A726A',
+        'light-outline-variant': '#DEC0B8',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#FFB59E',
+        'dark-primary': '#FFB59E',
+        'dark-on-primary': '#5D1800',
+        'dark-primary-container': '#B44B27',
+        'dark-on-primary-container': '#FFEAE3',
+        'dark-secondary': '#8BD3D0',
+        'dark-on-secondary': '#003736',
+        'dark-secondary-container': '#005D5B',
+        'dark-on-secondary-container': '#8AD3D0',
+        'dark-tertiary': '#7ED1F4',
+        'dark-on-tertiary': '#003545',
+        'dark-tertiary-container': '#007594',
+        'dark-on-tertiary-container': '#D8F2FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B8',
+        'dark-outline': '#A58B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#A23E1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'card-pad': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Recursive"', 'sans-serif'],
+        'headline': ['"Recursive"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Newsreader"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Recursive:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Persistent Left Navigation Rail -->
+    <aside class="hidden lg:flex w-64 shrink-0 min-h-screen bg-light-surface-container-low border-r border-light-outline-variant flex-col justify-between p-card-pad">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-gutter-sm">
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">FocusLedger</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Study &amp; Distraction</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../study-timer/StudyTimer.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">timer</span>
+            <span data-design-text-token="label-lg">Study Timer</span>
+          </a>
+          <a href="../smart-planner/SmartPlanner.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Smart Planner</span>
+          </a>
+          <a href="../subjects-topics/SubjectsTopics.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-variant text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">library_books</span>
+            <span data-design-text-token="label-lg">Subjects &amp; Topics</span>
+          </a>
+          <a href="../analytics-reports/AnalyticsReports.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Analytics &amp; Reports</span>
+          </a>
+          <a href="../goals/Goals.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flag</span>
+            <span data-design-text-token="label-lg">Goals</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm relative">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-label text-label-lg shrink-0">ER</div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Elena Rostova</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Data Science</span>
+          </div>
+        </div>
+        <button id="notif-bell-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="View notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span id="notif-dot" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-primary"></span>
+        </button>
+        <div id="notif-popover" class="hidden absolute bottom-14 left-0 w-64 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex-col gap-gutter-sm z-20">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-light-on-surface">Notifications</span>
+            <button id="notif-clear-btn" type="button" class="font-label text-label-md text-light-primary hover:underline">Mark read</button>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant">Statistical Inference exam is in 12 days.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 max-w-[1200px] mx-auto w-full p-gutter-lg flex flex-col gap-gutter-lg">
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Subjects &amp; Topics</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Organize courses, exam dates, and topic difficulty so the Smart Planner prioritizes what matters most.
+          </p>
+        </div>
+        <button id="toggle-add-subject-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Add Subject</span>
+        </button>
+      </header>
+
+      <!-- Add Subject Form (Collapsible) -->
+      <section id="add-subject-panel" aria-label="New Subject Form" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-card-pad">
+        <form id="new-subject-form" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-end">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Subject name</span>
+            <input id="new-subj-name" type="text" required placeholder="e.g. Causal Inference" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Exam or milestone date</span>
+            <input id="new-subj-date" type="text" required placeholder="e.g. Dec 28" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+          <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">Save Subject</button>
+        </form>
+      </section>
+
+      <!-- Subjects Grid -->
+      <section id="subjects-grid" aria-label="Enrolled Subjects" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+        <!-- Subject 1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-card-pad flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Statistical Inference</h2>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">11h 20m logged · 6 of 9 topics</span>
+              </div>
+              <span data-component-id="badge-status-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-variant text-light-on-surface-variant font-label text-label-md shrink-0">
+                <span data-design-text-token="label-md">Exam Dec 14</span>
+              </span>
+            </header>
+
+            <ul class="topic-list flex flex-col gap-gutter-sm">
+              <li class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-light-outline-variant">
+                <label class="flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" checked class="rounded border-light-outline-variant text-light-secondary focus:ring-light-secondary">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Maximum Likelihood Estimation</span>
+                </label>
+                <span class="font-label text-label-md text-light-on-surface-variant">Medium</span>
+              </li>
+              <li class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-light-outline-variant">
+                <label class="flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" class="rounded border-light-outline-variant text-light-secondary focus:ring-light-secondary">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Bayesian Priors &amp; Conjugates</span>
+                </label>
+                <span class="font-label text-label-md text-light-primary">High</span>
+              </li>
+              <li class="flex items-center justify-between gap-gutter-sm py-gutter-xs">
+                <label class="flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" class="rounded border-light-outline-variant text-light-secondary focus:ring-light-secondary">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">MCMC Sampling Lab</span>
+                </label>
+                <span class="font-label text-label-md text-light-primary">High</span>
+              </li>
+            </ul>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center gap-gutter-sm">
+            <input type="text" placeholder="Add topic..." class="topic-input flex-1 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            <button type="button" class="add-topic-btn px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">Add Topic</button>
+          </footer>
+        </article>
+
+        <!-- Subject 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-card-pad flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Distributed Systems</h2>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">8h 45m logged · 4 of 8 topics</span>
+              </div>
+              <span data-component-id="badge-status-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-variant text-light-on-surface-variant font-label text-label-md shrink-0">
+                <span data-design-text-token="label-md">Exam Dec 18</span>
+              </span>
+            </header>
+
+            <ul class="topic-list flex flex-col gap-gutter-sm">
+              <li class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-light-outline-variant">
+                <label class="flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" checked class="rounded border-light-outline-variant text-light-secondary focus:ring-light-secondary">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Vector Clocks &amp; Lamport Timestamps</span>
+                </label>
+                <span class="font-label text-label-md text-light-on-surface-variant">Medium</span>
+              </li>
+              <li class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-light-outline-variant">
+                <label class="flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" class="rounded border-light-outline-variant text-light-secondary focus:ring-light-secondary">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Raft Consensus Proofs</span>
+                </label>
+                <span class="font-label text-label-md text-light-primary">High</span>
+              </li>
+              <li class="flex items-center justify-between gap-gutter-sm py-gutter-xs">
+                <label class="flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" class="rounded border-light-outline-variant text-light-secondary focus:ring-light-secondary">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Byzantine Fault Tolerance</span>
+                </label>
+                <span class="font-label text-label-md text-light-primary">High</span>
+              </li>
+            </ul>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center gap-gutter-sm">
+            <input type="text" placeholder="Add topic..." class="topic-input flex-1 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            <button type="button" class="add-topic-btn px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">Add Topic</button>
+          </footer>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var notifBtn = document.getElementById('notif-bell-btn');
+      var notifPop = document.getElementById('notif-popover');
+      var notifClear = document.getElementById('notif-clear-btn');
+      var notifDot = document.getElementById('notif-dot');
+
+      notifBtn.addEventListener('click', function () {
+        notifPop.classList.toggle('hidden');
+        notifPop.classList.toggle('flex');
+      });
+      notifClear.addEventListener('click', function () {
+        notifDot.classList.add('hidden');
+        notifPop.classList.add('hidden');
+        notifPop.classList.remove('flex');
+      });
+
+      var toggleAdd = document.getElementById('toggle-add-subject-btn');
+      var addPanel = document.getElementById('add-subject-panel');
+      var newSubjForm = document.getElementById('new-subject-form');
+      var grid = document.getElementById('subjects-grid');
+
+      toggleAdd.addEventListener('click', function () {
+        addPanel.classList.toggle('hidden');
+      });
+
+      newSubjForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('new-subj-name').value;
+        var date = document.getElementById('new-subj-date').value;
+        var card = document.createElement('article');
+        card.className = 'h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-card-pad flex flex-col justify-between gap-gutter-md';
+        card.innerHTML =
+          '<div class="flex flex-col gap-gutter-md">' +
+            '<header class="flex items-start justify-between gap-gutter-sm">' +
+              '<div class="flex flex-col gap-gutter-xs">' +
+                '<h2 class="font-headline text-title-lg text-light-on-surface">' + name + '</h2>' +
+                '<span class="font-label text-label-md text-light-on-surface-variant">0h 00m logged · 0 topics</span>' +
+              '</div>' +
+              '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-variant text-light-on-surface-variant font-label text-label-md shrink-0">Exam ' + date + '</span>' +
+            '</header>' +
+            '<ul class="topic-list flex flex-col gap-gutter-sm"></ul>' +
+          '</div>' +
+          '<footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center gap-gutter-sm">' +
+            '<input type="text" placeholder="Add topic..." class="topic-input flex-1 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:outline-none">' +
+            '<button type="button" class="add-topic-btn px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">Add Topic</button>' +
+          '</footer>';
+        grid.appendChild(card);
+        addPanel.classList.add('hidden');
+        newSubjForm.reset();
+      });
+
+      grid.addEventListener('click', function (e) {
+        if (e.target.classList.contains('add-topic-btn')) {
+          var card = e.target.closest('article');
+          var input = card.querySelector('.topic-input');
+          var list = card.querySelector('.topic-list');
+          if (!input.value.trim()) return;
+          var li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-gutter-sm py-gutter-xs border-t border-light-outline-variant';
+          li.innerHTML =
+            '<label class="flex items-center gap-gutter-sm cursor-pointer">' +
+              '<input type="checkbox" class="rounded border-light-outline-variant text-light-secondary focus:ring-light-secondary">' +
+              '<span class="font-body text-body-md text-light-on-surface">' + input.value.trim() + '</span>' +
+            '</label>' +
+            '<span class="font-label text-label-md text-light-on-surface-variant">Medium</span>';
+          list.appendChild(li);
+          input.value = '';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

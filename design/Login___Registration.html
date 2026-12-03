@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Registration — FocusLedger</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a8cc37c860da7814===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F6E43',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#943411',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B44B27',
+        'light-on-primary-container': '#FFEAE3',
+        'light-secondary': '#176967',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A6F0EC',
+        'light-on-secondary-container': '#206F6D',
+        'light-tertiary': '#005B74',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007594',
+        'light-on-tertiary-container': '#D8F2FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#FBDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8A726A',
+        'light-outline-variant': '#DEC0B8',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#FFB59E',
+        'dark-primary': '#FFB59E',
+        'dark-on-primary': '#5D1800',
+        'dark-primary-container': '#B44B27',
+        'dark-on-primary-container': '#FFEAE3',
+        'dark-secondary': '#8BD3D0',
+        'dark-on-secondary': '#003736',
+        'dark-secondary-container': '#005D5B',
+        'dark-on-secondary-container': '#8AD3D0',
+        'dark-tertiary': '#7ED1F4',
+        'dark-on-tertiary': '#003545',
+        'dark-tertiary-container': '#007594',
+        'dark-on-tertiary-container': '#D8F2FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B8',
+        'dark-outline': '#A58B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#A23E1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'card-pad': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Recursive"', 'sans-serif'],
+        'headline': ['"Recursive"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Newsreader"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Recursive:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-screen flex flex-col justify-between p-gutter-lg">
+    <header class="max-w-[1120px] w-full mx-auto flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">FocusLedger</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Digital Distraction &amp; Productivity Analyzer</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../student-dashboard/StudentDashboard.html" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">Demo Student View</a>
+        <a href="../admin-portal/AdminPortal.html" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-lg hover:text-light-on-surface transition-colors duration-state-change">Admin Portal</a>
+      </div>
+    </header>
+
+    <main class="max-w-[460px] w-full mx-auto my-gutter-xl">
+      <section aria-label="Authentication" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Mode Tabs -->
+        <div role="tablist" aria-label="Account mode" class="grid grid-cols-2 p-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant gap-gutter-xs">
+          <button id="tab-signin" role="tab" aria-selected="true" type="button" class="py-gutter-sm px-gutter-md rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change">Sign In</button>
+          <button id="tab-register" role="tab" aria-selected="false" type="button" class="py-gutter-sm px-gutter-md rounded-sm text-light-on-surface-variant font-label text-label-lg hover:text-light-on-surface transition-colors duration-state-change">Create Account</button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="auth-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Sign in to your workspace</h1>
+          <p id="auth-sub" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Your study sessions, distractions, and smart timetable are isolated to your student account.
+          </p>
+        </div>
+
+        <form id="auth-form" class="flex flex-col gap-gutter-md">
+          <label id="fullname-wrap" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="hidden flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Full name</span>
+            <input id="auth-name" type="text" placeholder="Elena Rostova" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-outline font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">University email</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-lg text-light-outline absolute left-3 pointer-events-none">mail</span>
+              <input id="auth-email" type="email" required value="elena.rostova@university.edu" placeholder="researcher@university.edu" inputmode="email" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-outline font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            </div>
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</span>
+            <div class="relative flex items-center">
+              <input id="auth-password" type="password" required value="••••••••••••" autocomplete="current-password" class="w-full pl-gutter-md pr-10 py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              <button id="toggle-pw-btn" type="button" aria-label="Show password" class="absolute right-2.5 text-light-outline hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <div id="role-wrap" class="flex items-center justify-between gap-gutter-sm">
+            <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+              <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Keep session active</span>
+            </label>
+            <button id="forgot-btn" type="button" class="font-label text-label-md text-light-primary hover:underline">Reset password</button>
+          </div>
+
+          <button id="auth-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Sign In to Dashboard</span>
+          </button>
+
+          <p id="auth-status" data-design-text-token="label-md" class="font-label text-label-md text-light-secondary text-center"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="max-w-[1120px] w-full mx-auto text-center">
+      <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Server-side PHP session authentication · Strict student-level data isolation</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var tabSignIn = document.getElementById('tab-signin');
+      var tabRegister = document.getElementById('tab-register');
+      var fullnameWrap = document.getElementById('fullname-wrap');
+      var heading = document.getElementById('auth-heading');
+      var sub = document.getElementById('auth-sub');
+      var submitBtn = document.getElementById('auth-submit-btn');
+      var pwInput = document.getElementById('auth-password');
+      var togglePwBtn = document.getElementById('toggle-pw-btn');
+      var forgotBtn = document.getElementById('forgot-btn');
+      var form = document.getElementById('auth-form');
+      var statusEl = document.getElementById('auth-status');
+      var mode = 'signin';
+
+      function setMode(next) {
+        mode = next;
+        var isReg = next === 'register';
+        tabSignIn.setAttribute('aria-selected', String(!isReg));
+        tabRegister.setAttribute('aria-selected', String(isReg));
+        if (isReg) {
+          tabRegister.className = 'py-gutter-sm px-gutter-md rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change';
+          tabSignIn.className = 'py-gutter-sm px-gutter-md rounded-sm text-light-on-surface-variant font-label text-label-lg hover:text-light-on-surface transition-colors duration-state-change';
+          fullnameWrap.classList.remove('hidden');
+          fullnameWrap.classList.add('flex');
+          heading.textContent = 'Create your student account';
+          sub.textContent = 'Start tracking study blocks, distractions, and smart timetables in your private ledger.';
+          submitBtn.innerHTML = '<span data-design-text-token="label-lg">Create Student Account</span>';
+        } else {
+          tabSignIn.className = 'py-gutter-sm px-gutter-md rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change';
+          tabRegister.className = 'py-gutter-sm px-gutter-md rounded-sm text-light-on-surface-variant font-label text-label-lg hover:text-light-on-surface transition-colors duration-state-change';
+          fullnameWrap.classList.add('hidden');
+          fullnameWrap.classList.remove('flex');
+          heading.textContent = 'Sign in to your workspace';
+          sub.textContent = 'Your study sessions, distractions, and smart timetable are isolated to your student account.';
+          submitBtn.innerHTML = '<span data-design-text-token="label-lg">Sign In to Dashboard</span>';
+        }
+        statusEl.textContent = '';
+      }
+
+      tabSignIn.addEventListener('click', function () { setMode('signin'); });
+      tabRegister.addEventListener('click', function () { setMode('register'); });
+
+      togglePwBtn.addEventListener('click', function () {
+        var hidden = pwInput.type === 'password';
+        pwInput.type = hidden ? 'text' : 'password';
+        togglePwBtn.innerHTML = '<span class="material-symbols-outlined text-title-lg" aria-hidden="true">' + (hidden ? 'visibility_off' : 'visibility') + '</span>';
+      });
+
+      forgotBtn.addEventListener('click', function () {
+        statusEl.textContent = 'Password reset instructions sent to ' + (document.getElementById('auth-email').value || 'your email') + '.';
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        statusEl.textContent = mode === 'register' ? 'Account created. Opening Student Dashboard...' : 'Session verified. Opening Student Dashboard...';
+        setTimeout(function () {
+          window.location.href = '../student-dashboard/StudentDashboard.html';
+        }, 700);
+      });
+    })();
+  </script>
+
+
+</body></html>

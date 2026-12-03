@@ -1,0 +1,408 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productivity Analytics &amp; Reports — FocusLedger</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a8cc37c860da7814===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F6E43',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#943411',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B44B27',
+        'light-on-primary-container': '#FFEAE3',
+        'light-secondary': '#176967',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A6F0EC',
+        'light-on-secondary-container': '#206F6D',
+        'light-tertiary': '#005B74',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007594',
+        'light-on-tertiary-container': '#D8F2FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#FBDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8A726A',
+        'light-outline-variant': '#DEC0B8',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#FFB59E',
+        'dark-primary': '#FFB59E',
+        'dark-on-primary': '#5D1800',
+        'dark-primary-container': '#B44B27',
+        'dark-on-primary-container': '#FFEAE3',
+        'dark-secondary': '#8BD3D0',
+        'dark-on-secondary': '#003736',
+        'dark-secondary-container': '#005D5B',
+        'dark-on-secondary-container': '#8AD3D0',
+        'dark-tertiary': '#7ED1F4',
+        'dark-on-tertiary': '#003545',
+        'dark-tertiary-container': '#007594',
+        'dark-on-tertiary-container': '#D8F2FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B8',
+        'dark-outline': '#A58B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#A23E1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'card-pad': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Recursive"', 'sans-serif'],
+        'headline': ['"Recursive"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Newsreader"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Recursive:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Persistent Left Navigation Rail -->
+    <aside class="hidden lg:flex w-64 shrink-0 min-h-screen bg-light-surface-container-low border-r border-light-outline-variant flex-col justify-between p-card-pad">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-gutter-sm">
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">FocusLedger</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Study &amp; Distraction</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../study-timer/StudyTimer.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">timer</span>
+            <span data-design-text-token="label-lg">Study Timer</span>
+          </a>
+          <a href="../smart-planner/SmartPlanner.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Smart Planner</span>
+          </a>
+          <a href="../subjects-topics/SubjectsTopics.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">library_books</span>
+            <span data-design-text-token="label-lg">Subjects &amp; Topics</span>
+          </a>
+          <a href="../analytics-reports/AnalyticsReports.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-variant text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Analytics &amp; Reports</span>
+          </a>
+          <a href="../goals/Goals.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flag</span>
+            <span data-design-text-token="label-lg">Goals</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm relative">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-label text-label-lg shrink-0">ER</div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Elena Rostova</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Data Science</span>
+          </div>
+        </div>
+        <button id="notif-bell-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="View notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span id="notif-dot" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-primary"></span>
+        </button>
+        <div id="notif-popover" class="hidden absolute bottom-14 left-0 w-64 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex-col gap-gutter-sm z-20">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-light-on-surface">Notifications</span>
+            <button id="notif-clear-btn" type="button" class="font-label text-label-md text-light-primary hover:underline">Mark read</button>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant">Weekly productivity report is ready.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 max-w-[1200px] mx-auto w-full p-gutter-lg flex flex-col gap-gutter-lg">
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Productivity Analytics &amp; Reports</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Calculated from saved study sessions and manually logged distraction records.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div role="tablist" aria-label="Report period" class="inline-flex rounded bg-light-surface-container-low p-gutter-xs border border-light-outline-variant">
+            <button type="button" data-range="daily" class="range-btn px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant font-label text-label-lg hover:text-light-on-surface">Daily</button>
+            <button type="button" data-range="weekly" class="range-btn px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg border border-light-outline-variant">Weekly</button>
+            <button type="button" data-range="monthly" class="range-btn px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant font-label text-label-lg hover:text-light-on-surface">Monthly</button>
+          </div>
+          <button id="export-report-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">picture_as_pdf</span>
+            <span data-design-text-token="label-lg">Generate PDF Report</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Summary Metrics -->
+      <section aria-label="Period Totals" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+        <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-card-pad flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Productive Study Time</span>
+          <p id="stat-study" data-design-text-token="display-lg" class="font-headline text-display-lg text-light-secondary tabular-nums">21h 40m</p>
+          <span id="stat-period-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">This week · Nov 26 – Dec 2</span>
+        </article>
+        <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-card-pad flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Total Distraction Time</span>
+          <p id="stat-dist" data-design-text-token="display-lg" class="font-headline text-display-lg text-light-error tabular-nums">2h 35m</p>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">19 logged interruptions</span>
+        </article>
+        <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-card-pad flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Net Productivity Percentage</span>
+          <p id="stat-pct" data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface tabular-nums">89%</p>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Target threshold: 85%</span>
+        </article>
+      </section>
+
+      <!-- Charts Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <section aria-label="Date-wise Study vs Distraction Chart" class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-card-pad flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Study vs. Distraction Trend</h2>
+            <div class="flex items-center gap-gutter-md font-label text-label-md text-light-on-surface-variant">
+              <span class="inline-flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-sm bg-light-secondary"></span>Study</span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-sm bg-light-primary"></span>Distraction</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-7 gap-gutter-sm items-end h-52 pt-gutter-md border-b border-light-outline-variant">
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="w-full max-w-[36px] flex flex-col justify-end gap-0.5 h-40">
+                <div class="w-full bg-light-primary rounded-t-sm" style="height: 12%;"></div>
+                <div class="w-full bg-light-secondary rounded-b-sm" style="height: 62%;"></div>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface-variant">Thu</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="w-full max-w-[36px] flex flex-col justify-end gap-0.5 h-40">
+                <div class="w-full bg-light-primary rounded-t-sm" style="height: 18%;"></div>
+                <div class="w-full bg-light-secondary rounded-b-sm" style="height: 55%;"></div>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface-variant">Fri</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="w-full max-w-[36px] flex flex-col justify-end gap-0.5 h-40">
+                <div class="w-full bg-light-primary rounded-t-sm" style="height: 8%;"></div>
+                <div class="w-full bg-light-secondary rounded-b-sm" style="height: 45%;"></div>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface-variant">Sat</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="w-full max-w-[36px] flex flex-col justify-end gap-0.5 h-40">
+                <div class="w-full bg-light-primary rounded-t-sm" style="height: 10%;"></div>
+                <div class="w-full bg-light-secondary rounded-b-sm" style="height: 70%;"></div>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface-variant">Sun</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="w-full max-w-[36px] flex flex-col justify-end gap-0.5 h-40">
+                <div class="w-full bg-light-primary rounded-t-sm" style="height: 14%;"></div>
+                <div class="w-full bg-light-secondary rounded-b-sm" style="height: 78%;"></div>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface-variant">Mon</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="w-full max-w-[36px] flex flex-col justify-end gap-0.5 h-40">
+                <div class="w-full bg-light-primary rounded-t-sm" style="height: 15%;"></div>
+                <div class="w-full bg-light-secondary rounded-b-sm" style="height: 80%;"></div>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface-variant">Tue</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="w-full max-w-[36px] flex flex-col justify-end gap-0.5 h-40">
+                <div class="w-full bg-light-primary rounded-t-sm" style="height: 11%;"></div>
+                <div class="w-full bg-light-secondary rounded-b-sm" style="height: 85%;"></div>
+              </div>
+              <span class="font-label text-label-md text-light-primary">Wed</span>
+            </div>
+          </div>
+          <p id="report-toast" data-design-text-token="label-md" class="font-label text-label-md text-light-secondary"></p>
+        </section>
+
+        <!-- Distraction Breakdown -->
+        <section aria-label="Distraction Category Breakdown" class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-card-pad flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Distractions by Category</h2>
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface">Phone notifications</span>
+                <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">1h 12m (46%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden"><div class="h-full bg-light-primary rounded-full" style="width: 46%;"></div></div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface">Email &amp; messaging</span>
+                <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">44m (28%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden"><div class="h-full bg-light-primary rounded-full" style="width: 28%;"></div></div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface">Social media / web</span>
+                <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">24m (16%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden"><div class="h-full bg-light-primary rounded-full" style="width: 16%;"></div></div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface">Environment noise</span>
+                <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">15m (10%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden"><div class="h-full bg-light-primary rounded-full" style="width: 10%;"></div></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var notifBtn = document.getElementById('notif-bell-btn');
+      var notifPop = document.getElementById('notif-popover');
+      var notifClear = document.getElementById('notif-clear-btn');
+      var notifDot = document.getElementById('notif-dot');
+      notifBtn.addEventListener('click', function () {
+        notifPop.classList.toggle('hidden');
+        notifPop.classList.toggle('flex');
+      });
+      notifClear.addEventListener('click', function () {
+        notifDot.classList.add('hidden');
+        notifPop.classList.add('hidden');
+        notifPop.classList.remove('flex');
+      });
+
+      var data = {
+        daily: { study: '4h 15m', dist: '28m', pct: '89%', label: 'Today · Wednesday, Dec 2' },
+        weekly: { study: '21h 40m', dist: '2h 35m', pct: '89%', label: 'This week · Nov 26 – Dec 2' },
+        monthly: { study: '86h 10m', dist: '11h 20m', pct: '88%', label: 'Last 30 days · Nov 3 – Dec 2' }
+      };
+
+      var rangeBtns = document.querySelectorAll('.range-btn');
+      rangeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          rangeBtns.forEach(function (b) {
+            b.className = 'range-btn px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant font-label text-label-lg hover:text-light-on-surface';
+          });
+          btn.className = 'range-btn px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg border border-light-outline-variant';
+          var d = data[btn.dataset.range];
+          document.getElementById('stat-study').textContent = d.study;
+          document.getElementById('stat-dist').textContent = d.dist;
+          document.getElementById('stat-pct').textContent = d.pct;
+          document.getElementById('stat-period-label').textContent = d.label;
+        });
+      });
+
+      var exportBtn = document.getElementById('export-report-btn');
+      var toast = document.getElementById('report-toast');
+      exportBtn.addEventListener('click', function () {
+        toast.textContent = 'Report queued in private storage (FocusLedger_Report_Dec2.pdf).';
+      });
+    })();
+  </script>
+
+
+</body></html>
