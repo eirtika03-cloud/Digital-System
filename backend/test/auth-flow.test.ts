@@ -63,6 +63,34 @@ test('registration, login, refresh persistence, logout, CORS and role permission
   assert.equal(preflight.headers.get('access-control-allow-origin'), origin);
   assert.equal(preflight.headers.get('access-control-allow-credentials'), 'true');
 
+  const missingRegistrationFields = await call('/api/auth/register', {
+    method: 'POST',
+    body: JSON.stringify({}),
+  });
+  assert.equal(missingRegistrationFields.status, 400);
+
+  const duplicateRegistration = await call('/api/auth/register', {
+    method: 'POST',
+    body: JSON.stringify({
+      fullName: 'Duplicate Demo',
+      email: 'elena.rostova@university.edu',
+      password: 'secure-pass-123',
+    }),
+  });
+  assert.equal(duplicateRegistration.status, 409);
+
+  const missingLoginFields = await call('/api/auth/login', {
+    method: 'POST',
+    body: JSON.stringify({}),
+  });
+  assert.equal(missingLoginFields.status, 400);
+
+  const invalidLogin = await call('/api/auth/login', {
+    method: 'POST',
+    body: JSON.stringify({ email: 'missing-user@example.edu', password: 'not-a-password' }),
+  });
+  assert.equal(invalidLogin.status, 401);
+
   const email = `auth-test-${Date.now()}@example.edu`;
   const registration = await call('/api/auth/register', {
     method: 'POST',
@@ -72,6 +100,8 @@ test('registration, login, refresh persistence, logout, CORS and role permission
   const registered = (await registration.json()) as { sessionToken: string; workspace: unknown };
   assert.ok(registered.sessionToken);
   assert.ok(registered.workspace);
+  assert.equal(JSON.stringify(registered).includes('secure-pass-123'), false);
+  assert.equal(JSON.stringify(registered).includes('passwordHash'), false);
 
   const persistedDb = JSON.parse(fs.readFileSync(path.join(dataDir, 'focusledger.json'), 'utf8')) as {
     sessions: Array<{ tokenHash: string }>;
