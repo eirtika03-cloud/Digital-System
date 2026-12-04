@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import type { NextFunction, Request, Response } from 'express';
+import { getDb, withTransaction } from './db';
 
 export interface SessionRecord {
   id: string;
@@ -25,7 +26,9 @@ const SESSION_COOKIE = 'fl_sid';
 const SESSION_TTL_SHORT_MS = 1000 * 60 * 60 * 12; // 12h
 const SESSION_TTL_LONG_MS = 1000 * 60 * 60 * 24 * 14; // 14d
 
-const sessions = new Map<string, SessionRecord>();
+function hashSessionToken(token: string): string {
+  return crypto.createHash('sha256').update(token).digest('hex');
+}
 
 export function hashSecret(plain: string): string {
   const salt = crypto.randomBytes(16).toString('hex');
@@ -87,7 +90,12 @@ export function createSession(
 ): SessionRecord {
   // Regenerate: invalidate any previous session token from cookie or bearer
   const prevSid = extractSessionId(req);
-  if (prevSid) sessions.delete(prevSid);
+  if (prevSid) {
+    const prevHash = hashSessionToken(prevSid);
+    withTransaction((db) => {
+      db.sessions = db.sessions.filter((session) => session.tokenHash !== prevHash);
+    });
+  }
 
   const id = crypto.randomBytes(32).toString('hex');
   const csrfToken = crypto.randomBytes(24).toString('hex');
@@ -104,7 +112,20 @@ export function createSession(
     csrfToken,
     expiresAt: Date.now() + ttl,
   };
-  sessions.set(id, record);
+  withTransaction((db) => {
+    db.sessions = db.sessions.filter((session) => session.expiresAt > Date.now());
+    db.sessions.push({
+      tokenHash: hashSessionToken(id),
+      userId: record.userId,
+      tenantId: record.tenantId,
+      role: record.role,
+      email: record.email,
+      fullName: record.fullName,
+      program: record.program,
+      csrfToken: record.csrfToken,
+      expiresAt: record.expiresAt,
+    });
+  });
 
   const https = isHttpsRequest(req);
   const cookieAttrs = [
@@ -125,7 +146,12 @@ export function createSession(
 
 export function destroySession(req: Request, res: Response): void {
   const sid = extractSessionId(req);
-  if (sid) sessions.delete(sid);
+  if (sid) {
+    const tokenHash = hashSessionToken(sid);
+    withTransaction((db) => {
+      db.sessions = db.sessions.filter((session) => session.tokenHash !== tokenHash);
+    });
+  }
   const https = isHttpsRequest(req);
   const clearAttrs = [
     `${SESSION_COOKIE}=`,
@@ -154,13 +180,17 @@ function extractSessionId(req: Request): string | null {
 export function resolveSession(req: Request): SessionRecord | null {
   const sid = extractSessionId(req);
   if (!sid) return null;
-  const session = sessions.get(sid);
-  if (!session) return null;
-  if (Date.now() > session.expiresAt) {
-    sessions.delete(sid);
+  const tokenHash = hashSessionToken(sid);
+  const stored = getDb().sessions.find((session) => session.tokenHash === tokenHash);
+  if (!stored) return null;
+  if (Date.now() > stored.expiresAt) {
+    withTransaction((db) => {
+      db.sessions = db.sessions.filter((session) => session.tokenHash !== tokenHash);
+    });
     return null;
   }
-  return session;
+  const { tokenHash: _tokenHash, ...record } = stored;
+  return { id: sid, ...record };
 }
 
 export function verifyCsrfOrOrigin(req: Request): boolean {

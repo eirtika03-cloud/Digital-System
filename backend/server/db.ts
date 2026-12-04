@@ -185,8 +185,21 @@ export interface DbAuditLog {
   timestamp: string;
 }
 
+export interface DbAuthSession {
+  tokenHash: string;
+  userId: string;
+  tenantId: string;
+  role: 'student' | 'admin';
+  email: string;
+  fullName: string;
+  program: string;
+  csrfToken: string;
+  expiresAt: number;
+}
+
 export interface FocusLedgerDatabase {
   adminCredentialHash: string | null;
+  sessions: DbAuthSession[];
   users: DbUser[];
   subjects: DbSubject[];
   topics: DbTopic[];
@@ -224,9 +237,11 @@ export interface FocusLedgerDatabase {
 
 // Vercel's deployment filesystem is read-only. Its /tmp directory is writable,
 // so use it for the current serverless instance while keeping local data in ./data.
-const DATA_DIR = process.env.VERCEL
-  ? path.resolve('/tmp/focusledger-data')
-  : path.resolve(process.cwd(), 'data');
+const DATA_DIR = process.env.FOCUSLEDGER_DATA_DIR
+  ? path.resolve(process.env.FOCUSLEDGER_DATA_DIR)
+  : process.env.VERCEL
+    ? path.resolve('/tmp/focusledger-data')
+    : path.resolve(process.cwd(), 'data');
 const DB_FILE = path.resolve(DATA_DIR, 'focusledger.json');
 export const REPORTS_DIR = path.resolve(DATA_DIR, 'reports');
 
@@ -237,6 +252,7 @@ function createSeedDatabase(): FocusLedgerDatabase {
 
   return {
     adminCredentialHash: null,
+    sessions: [],
     users: [
       {
         id: elenaId,
@@ -460,6 +476,11 @@ function migrateDatabaseIfNeeded(rawDb: Partial<FocusLedgerDatabase>): {
   const seed = createSeedDatabase();
 
   const db = rawDb as FocusLedgerDatabase;
+
+  if (!Array.isArray(db.sessions)) {
+    db.sessions = [];
+    changed = true;
+  }
 
   const ensureTenant = <T extends { tenantId?: string }>(items: T[] | undefined, fallback: T[]): T[] => {
     if (!Array.isArray(items)) {

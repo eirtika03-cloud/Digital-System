@@ -1,3 +1,4 @@
+const SESSION_STORAGE_KEY = 'focusledger.sessionToken';
 let memorySessionToken: string | null = null;
 const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL || 'https://digital-system-feky.onrender.com'
@@ -10,9 +11,21 @@ function resolveApiUrl(path: string): string {
 
 export function setMemorySessionToken(token: string | null): void {
   memorySessionToken = token;
+  try {
+    if (token) window.sessionStorage.setItem(SESSION_STORAGE_KEY, token);
+    else window.sessionStorage.removeItem(SESSION_STORAGE_KEY);
+  } catch {
+    // The HttpOnly cookie still supports browsers that disable web storage.
+  }
 }
 
 export function getMemorySessionToken(): string | null {
+  if (memorySessionToken) return memorySessionToken;
+  try {
+    memorySessionToken = window.sessionStorage.getItem(SESSION_STORAGE_KEY);
+  } catch {
+    memorySessionToken = null;
+  }
   return memorySessionToken;
 }
 
@@ -22,8 +35,9 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   if (init.body && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
-  if (memorySessionToken && !headers.has('Authorization')) {
-    headers.set('Authorization', `Bearer ${memorySessionToken}`);
+  const sessionToken = getMemorySessionToken();
+  if (sessionToken && !headers.has('Authorization')) {
+    headers.set('Authorization', `Bearer ${sessionToken}`);
   }
 
   const res = await fetch(resolveApiUrl(path), {
@@ -49,8 +63,9 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
 export async function apiDownloadBlob(path: string, filename: string): Promise<void> {
   const headers = new Headers();
   headers.set('X-Requested-With', 'FocusLedger');
-  if (memorySessionToken) {
-    headers.set('Authorization', `Bearer ${memorySessionToken}`);
+  const sessionToken = getMemorySessionToken();
+  if (sessionToken) {
+    headers.set('Authorization', `Bearer ${sessionToken}`);
   }
   const res = await fetch(resolveApiUrl(path), {
     method: 'GET',
