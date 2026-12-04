@@ -545,6 +545,32 @@ export function getDb(): FocusLedgerDatabase {
   if (dbCache) return dbCache;
   ensureDirectories();
   if (!fs.existsSync(DB_FILE)) {
+    const legacyDataDir = path.resolve(process.cwd(), 'data');
+    const legacyDbFile = path.resolve(legacyDataDir, 'focusledger.json');
+    if (
+      process.env.FOCUSLEDGER_SKIP_LEGACY_MIGRATION !== '1' &&
+      path.resolve(legacyDataDir) !== path.resolve(DATA_DIR) &&
+      fs.existsSync(legacyDbFile)
+    ) {
+      // Preserve the existing JSON database and generated reports when a
+      // Render persistent disk is first mounted at FOCUSLEDGER_DATA_DIR.
+      const parsed = JSON.parse(fs.readFileSync(legacyDbFile, 'utf8')) as Partial<FocusLedgerDatabase>;
+      const { db } = migrateDatabaseIfNeeded(parsed);
+      const legacyReportsDir = path.resolve(legacyDataDir, 'reports');
+      if (fs.existsSync(legacyReportsDir) && fs.readdirSync(REPORTS_DIR).length === 0) {
+        for (const entry of fs.readdirSync(legacyReportsDir, { withFileTypes: true })) {
+          if (entry.isFile()) {
+            fs.copyFileSync(
+              path.resolve(legacyReportsDir, entry.name),
+              path.resolve(REPORTS_DIR, entry.name),
+            );
+          }
+        }
+      }
+      dbCache = db;
+      saveDb(dbCache);
+      return dbCache;
+    }
     dbCache = createSeedDatabase();
     saveDb(dbCache);
     return dbCache;

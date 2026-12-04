@@ -6,6 +6,7 @@ import { after, test } from 'node:test';
 
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'digital-system-auth-'));
 process.env.FOCUSLEDGER_DATA_DIR = dataDir;
+process.env.FOCUSLEDGER_SKIP_LEGACY_MIGRATION = '1';
 process.env.CORS_ORIGINS = 'https://digital-system-seven.vercel.app';
 process.env.ADMIN_PASSCODE = 'test-admin-passcode-123';
 
