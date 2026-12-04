@@ -8,7 +8,8 @@ const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'digital-system-auth-'));
 process.env.FOCUSLEDGER_DATA_DIR = dataDir;
 process.env.FOCUSLEDGER_SKIP_LEGACY_MIGRATION = '1';
 process.env.CORS_ORIGINS = 'https://digital-system-seven.vercel.app';
-process.env.ADMIN_PASSCODE = 'test-admin-passcode-123';
+process.env.NODE_ENV = 'production';
+process.env.ADMIN_PASSCODE = '';
 
 const [{ default: express }, { getDb }, { createApiRouter }, http] = await Promise.all([
   import('express'),
@@ -96,6 +97,12 @@ test('registration, login, refresh persistence, logout, CORS and role permission
   const workspaceAfterLogout = await call('/api/workspace', { headers: bearer });
   assert.equal(workspaceAfterLogout.status, 401);
 
+  const unconfiguredAdminClaim = await call('/api/admin/claim', {
+    method: 'POST',
+    body: JSON.stringify({ passcode: 'test-admin-passcode-123' }),
+  });
+  assert.equal(unconfiguredAdminClaim.status, 503);
+
   const login = await call('/api/auth/login', {
     method: 'POST',
     body: JSON.stringify({ email, password: 'secure-pass-123' }),
@@ -108,6 +115,7 @@ test('registration, login, refresh persistence, logout, CORS and role permission
     true,
   );
 
+  process.env.ADMIN_PASSCODE = 'test-admin-passcode-123';
   const adminLogin = await call('/api/admin/login', {
     method: 'POST',
     body: JSON.stringify({ passcode: 'test-admin-passcode-123' }),

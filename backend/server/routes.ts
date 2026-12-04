@@ -886,6 +886,12 @@ export function createApiRouter(): Router {
   router.post('/admin/claim', (req: Request, res: Response) => {
     const envPasscode = process.env.ADMIN_PASSCODE?.trim();
     const passcode = typeof req.body?.passcode === 'string' ? req.body.passcode : '';
+    if (process.env.NODE_ENV === 'production' && !envPasscode) {
+      res.status(503).json({
+        error: 'Admin access is not configured. Set ADMIN_PASSCODE in the backend environment first.',
+      });
+      return;
+    }
     if (envPasscode) {
       res.status(409).json({
         error: 'Admin passcode is configured via server environment secrets.',
