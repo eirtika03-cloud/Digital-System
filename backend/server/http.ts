@@ -23,7 +23,7 @@ export function securityHeaders(): RequestHandler {
 /** Allow the separately hosted Vercel frontend to call this backend. */
 export function corsHeaders(): RequestHandler {
   const allowedOrigins = new Set(
-    (process.env.CORS_ORIGINS || '')
+    (process.env.CORS_ORIGINS || 'https://digital-system-seven.vercel.app')
       .split(',')
       .map((origin) => origin.trim())
       .filter(Boolean)
