@@ -10,10 +10,10 @@
 
 ## DEC-002
 
-**Decision:** Treat the JSON document store and in-memory sessions as the current prototype architecture, not a production scaling target.
-**Why:** No PRD or architecture diagram specifies a durable database/session service or deployment environment.
-**Alternatives considered:** Selecting a database and session platform without deployment requirements.
-**Impact:** Production deployment remains pending a storage/session decision.
+**Decision:** Keep the existing JSON document store and persist hashed auth sessions alongside it for the single-instance Render deployment.
+**Why:** The deployed application uses file-backed JSON and the user requested a minimal authentication fix without changing the data layer.
+**Alternatives considered:** Replacing the current store with a database or shared session service.
+**Impact:** Render needs a persistent disk; multi-instance scaling still requires shared database/session storage and a migration plan.
 **Date:** 2026-12-04
 
 ## DEC-003

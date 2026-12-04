@@ -24,7 +24,7 @@ The server serves the frontend and API at `http://localhost:3000` by default. Th
 
 - `npm run build` builds the frontend into the root `dist/` directory.
 - `npm run lint` runs the TypeScript check.
-- `npm test` runs backend HTTP middleware tests.
+- `npm test` runs backend HTTP and authentication lifecycle tests.
 
 ## Backend and API
 
@@ -36,12 +36,14 @@ See `.env.example`. Configure secrets in the deployment environment and never co
 
 ## Deployment status
 
-The current JSON store and in-memory sessions require one server process and local persistent disk. Shared durable database/session storage, backups, monitoring, and production hardening remain prerequisites for a scaled production deployment; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+The backend stores application data and hashed session records in JSON files. It requires one server process and persistent disk; multi-instance deployment still requires shared database/session storage, backups, monitoring, and further production hardening. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ### Separate Vercel frontend and Render backend
 
-- On Render, deploy the repository's backend with `npm install` as the build command and `npm start` as the start command.
+- On Render, deploy the repository's backend with `npm install` as the build command and `npm start` as the start command. Render supplies `PORT`; the start script sets production mode.
 - The backend allows `https://digital-system-seven.vercel.app` by default. Set `CORS_ORIGINS` on Render only if you need to change it or allow additional exact origins (comma-separated, no trailing slashes).
 - The frontend defaults to `https://digital-system-feky.onrender.com`. If the backend URL changes, set `VITE_API_BASE_URL` on Vercel to the new Render service origin (no trailing slash), then redeploy the frontend.
 - The frontend appends its existing `/api/...` paths to `VITE_API_BASE_URL`. Leave it empty for local same-origin development.
-- Configure persistent storage for the backend's `data/` directory on Render; account and study data are stored there.
+- Attach a Render persistent disk mounted at `/var/data` and set `FOCUSLEDGER_DATA_DIR=/var/data`. Startup copies the existing `data/focusledger.json` and report files to the disk if present.
+- Set `ADMIN_PASSCODE` in Render before enabling the admin portal. Production does not permit an unconfigured first-admin claim.
+- The backend uses JSON file storage, not MongoDB. Keep the Render service to one instance; the file store and rate limits are process-local.
