@@ -37,3 +37,11 @@ See `.env.example`. Configure secrets in the deployment environment and never co
 ## Deployment status
 
 The current JSON store and in-memory sessions require one server process and local persistent disk. Shared durable database/session storage, backups, monitoring, and production hardening remain prerequisites for a scaled production deployment; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+### Separate Vercel frontend and Render backend
+
+- On Render, deploy the repository's backend with `npm install` as the build command and `npm start` as the start command.
+- Set `CORS_ORIGINS` on Render to the exact Vercel site origin, for example `https://digital-system-seven.vercel.app` (no trailing slash).
+- Set `VITE_API_BASE_URL` on Vercel to the Render service origin, for example `https://your-service.onrender.com` (no trailing slash), then redeploy the frontend.
+- The frontend appends its existing `/api/...` paths to `VITE_API_BASE_URL`. Leave it empty for local same-origin development.
+- Configure persistent storage for the backend's `data/` directory on Render; account and study data are stored there.

@@ -1,4 +1,10 @@
 let memorySessionToken: string | null = null;
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+
+function resolveApiUrl(path: string): string {
+  if (!API_BASE_URL || /^https?:\/\//i.test(path)) return path;
+  return `${API_BASE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+}
 
 export function setMemorySessionToken(token: string | null): void {
   memorySessionToken = token;
@@ -18,7 +24,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
     headers.set('Authorization', `Bearer ${memorySessionToken}`);
   }
 
-  const res = await fetch(path, {
+  const res = await fetch(resolveApiUrl(path), {
     ...init,
     headers,
     credentials: 'include',
@@ -44,7 +50,7 @@ export async function apiDownloadBlob(path: string, filename: string): Promise<v
   if (memorySessionToken) {
     headers.set('Authorization', `Bearer ${memorySessionToken}`);
   }
-  const res = await fetch(path, {
+  const res = await fetch(resolveApiUrl(path), {
     method: 'GET',
     headers,
     credentials: 'include',

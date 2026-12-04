@@ -5,7 +5,7 @@ import path from 'node:path';
 import { createServer as createViteServer } from 'vite';
 import { getDb } from './server/db';
 import { createApiRouter } from './server/routes';
-import { apiErrorHandler, apiNotFoundHandler, securityHeaders } from './server/http';
+import { apiErrorHandler, apiNotFoundHandler, corsHeaders, securityHeaders } from './server/http';
 
 const PORT = Number(process.env.PORT) || 3000;
 
@@ -14,6 +14,7 @@ async function startServer() {
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
   app.use(securityHeaders());
+  app.use(corsHeaders());
   app.use(express.json({ limit: '1mb' }));
 
   // Initialize persisted relational store on startup
