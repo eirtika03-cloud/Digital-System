@@ -222,7 +222,11 @@ export interface FocusLedgerDatabase {
   mockTestResponses: DbMockTestResponse[];
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+// Vercel's deployment filesystem is read-only. Its /tmp directory is writable,
+// so use it for the current serverless instance while keeping local data in ./data.
+const DATA_DIR = process.env.VERCEL
+  ? path.resolve('/tmp/focusledger-data')
+  : path.resolve(process.cwd(), 'data');
 const DB_FILE = path.resolve(DATA_DIR, 'focusledger.json');
 export const REPORTS_DIR = path.resolve(DATA_DIR, 'reports');
 
