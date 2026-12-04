@@ -10,10 +10,10 @@
 
 ## DEC-002
 
-**Decision:** Keep the existing JSON document store and persist hashed auth sessions alongside it for the single-instance Render deployment.
-**Why:** The deployed application uses file-backed JSON and the user requested a minimal authentication fix without changing the data layer.
-**Alternatives considered:** Replacing the current store with a database or shared session service.
-**Impact:** Render needs a persistent disk; multi-instance scaling still requires shared database/session storage and a migration plan.
+**Decision:** Persist the existing application-state contract in MongoDB Atlas when `MONGODB_URI` is configured, while retaining JSON files for local development and one-time import.
+**Why:** The user requested MongoDB without rewriting dozens of routes or changing their data contracts.
+**Alternatives considered:** Rewriting every route to use asynchronous per-entity repositories in one pass.
+**Impact:** MongoDB writes replace one bounded state document before the HTTP response; the document has a 15 MiB safety limit, and the single-process cache/rate limiter still requires one backend instance.
 **Date:** 2026-12-04
 
 ## DEC-003

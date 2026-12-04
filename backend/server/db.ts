@@ -1,5 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import type { RequestHandler, Response } from 'express';
+import { BSON, MongoClient, type Collection } from 'mongodb';
 import {
   AvailabilityWindow,
   BlockCadence,
@@ -235,6 +237,20 @@ export interface FocusLedgerDatabase {
   mockTestResponses: DbMockTestResponse[];
 }
 
+interface FocusLedgerStateDocument {
+  _id: 'primary';
+  data: FocusLedgerDatabase;
+}
+
+function createMongoStateDocument(data: FocusLedgerDatabase): FocusLedgerStateDocument {
+  const document: FocusLedgerStateDocument = { _id: 'primary', data };
+  const maxSafeDocumentSize = 15 * 1024 * 1024;
+  if (BSON.calculateObjectSize(document) > maxSafeDocumentSize) {
+    throw new Error('Application data exceeds the MongoDB state document limit.');
+  }
+  return document;
+}
+
 // Vercel's deployment filesystem is read-only. Its /tmp directory is writable,
 // so use it for the current serverless instance while keeping local data in ./data.
 const DATA_DIR = process.env.FOCUSLEDGER_DATA_DIR
@@ -244,6 +260,13 @@ const DATA_DIR = process.env.FOCUSLEDGER_DATA_DIR
     : path.resolve(process.cwd(), 'data');
 const DB_FILE = path.resolve(DATA_DIR, 'focusledger.json');
 export const REPORTS_DIR = path.resolve(DATA_DIR, 'reports');
+
+let mongoCollection: Collection<FocusLedgerStateDocument> | null = null;
+let mongoClient: MongoClient | null = null;
+let mongoInitialization: Promise<void> | null = null;
+let mongoWriteQueue: Promise<void> = Promise.resolve();
+let mongoWriteError: unknown = null;
+let databaseReady = false;
 
 function createSeedDatabase(): FocusLedgerDatabase {
   const now = new Date().toISOString();
@@ -541,63 +564,170 @@ function migrateDatabaseIfNeeded(rawDb: Partial<FocusLedgerDatabase>): {
   return { db, changed };
 }
 
+function copyLegacyReportsIfNeeded(): void {
+  const legacyDataDir = path.resolve(process.cwd(), 'data');
+  if (legacyDataDir === path.resolve(DATA_DIR)) return;
+  const legacyReportsDir = path.resolve(legacyDataDir, 'reports');
+  if (!fs.existsSync(legacyReportsDir) || fs.readdirSync(REPORTS_DIR).length > 0) return;
+
+  for (const entry of fs.readdirSync(legacyReportsDir, { withFileTypes: true })) {
+    if (entry.isFile()) {
+      fs.copyFileSync(
+        path.resolve(legacyReportsDir, entry.name),
+        path.resolve(REPORTS_DIR, entry.name),
+      );
+    }
+  }
+}
+
+function loadJsonDatabase(): FocusLedgerDatabase {
+  ensureDirectories();
+  copyLegacyReportsIfNeeded();
+
+  if (fs.existsSync(DB_FILE)) {
+    const parsed = JSON.parse(fs.readFileSync(DB_FILE, 'utf8')) as Partial<FocusLedgerDatabase>;
+    return migrateDatabaseIfNeeded(parsed).db;
+  }
+
+  const legacyDataDir = path.resolve(process.cwd(), 'data');
+  const legacyDbFile = path.resolve(legacyDataDir, 'focusledger.json');
+  if (
+    process.env.FOCUSLEDGER_SKIP_LEGACY_MIGRATION !== '1' &&
+    path.resolve(legacyDataDir) !== path.resolve(DATA_DIR) &&
+    fs.existsSync(legacyDbFile)
+  ) {
+    const parsed = JSON.parse(fs.readFileSync(legacyDbFile, 'utf8')) as Partial<FocusLedgerDatabase>;
+    return migrateDatabaseIfNeeded(parsed).db;
+  }
+
+  return createSeedDatabase();
+}
+
+export async function initializeDatabase(): Promise<void> {
+  if (databaseReady) return;
+  if (mongoInitialization) return mongoInitialization;
+
+  mongoInitialization = (async () => {
+    const uri = process.env.MONGODB_URI?.trim();
+    if (!uri) {
+      if (process.env.NODE_ENV === 'production') {
+        console.warn('MONGODB_URI is not configured; using the existing JSON data store.');
+      }
+      dbCache = loadJsonDatabase();
+      databaseReady = true;
+      return;
+    }
+
+    const client = new MongoClient(uri, {
+      appName: 'Digital-System',
+      maxPoolSize: 10,
+      serverSelectionTimeoutMS: 10_000,
+    });
+    try {
+      await client.connect();
+      await client.db('admin').command({ ping: 1 });
+      const mongoDb = client.db(process.env.MONGODB_DB_NAME?.trim() || 'digital_system');
+      const collection = mongoDb.collection<FocusLedgerStateDocument>('application_state');
+      const stored = await collection.findOne({ _id: 'primary' });
+
+      if (stored) {
+        dbCache = migrateDatabaseIfNeeded(stored.data).db;
+        const migrated = createMongoStateDocument(dbCache);
+        await collection.replaceOne({ _id: 'primary' }, migrated);
+      } else {
+        // Import the existing JSON database once when this Mongo collection is empty.
+        dbCache = loadJsonDatabase();
+        await collection.insertOne(createMongoStateDocument(dbCache));
+      }
+
+      mongoCollection = collection;
+      mongoClient = client;
+      databaseReady = true;
+    } catch (error) {
+      await client.close().catch(() => undefined);
+      throw error;
+    }
+  })();
+
+  try {
+    await mongoInitialization;
+  } catch (error) {
+    mongoInitialization = null;
+    throw error;
+  }
+}
+
 export function getDb(): FocusLedgerDatabase {
   if (dbCache) return dbCache;
-  ensureDirectories();
-  if (!fs.existsSync(DB_FILE)) {
-    const legacyDataDir = path.resolve(process.cwd(), 'data');
-    const legacyDbFile = path.resolve(legacyDataDir, 'focusledger.json');
-    if (
-      process.env.FOCUSLEDGER_SKIP_LEGACY_MIGRATION !== '1' &&
-      path.resolve(legacyDataDir) !== path.resolve(DATA_DIR) &&
-      fs.existsSync(legacyDbFile)
-    ) {
-      // Preserve the existing JSON database and generated reports when a
-      // Render persistent disk is first mounted at FOCUSLEDGER_DATA_DIR.
-      const parsed = JSON.parse(fs.readFileSync(legacyDbFile, 'utf8')) as Partial<FocusLedgerDatabase>;
-      const { db } = migrateDatabaseIfNeeded(parsed);
-      const legacyReportsDir = path.resolve(legacyDataDir, 'reports');
-      if (fs.existsSync(legacyReportsDir) && fs.readdirSync(REPORTS_DIR).length === 0) {
-        for (const entry of fs.readdirSync(legacyReportsDir, { withFileTypes: true })) {
-          if (entry.isFile()) {
-            fs.copyFileSync(
-              path.resolve(legacyReportsDir, entry.name),
-              path.resolve(REPORTS_DIR, entry.name),
-            );
-          }
-        }
-      }
-      dbCache = db;
-      saveDb(dbCache);
-      return dbCache;
-    }
-    dbCache = createSeedDatabase();
-    saveDb(dbCache);
-    return dbCache;
+  if (process.env.MONGODB_URI && !databaseReady) {
+    throw new Error('MongoDB must be initialized before API routes use the database.');
   }
-  try {
-    const raw = fs.readFileSync(DB_FILE, 'utf8');
-    const parsed = JSON.parse(raw) as Partial<FocusLedgerDatabase>;
-    const { db, changed } = migrateDatabaseIfNeeded(parsed);
-    dbCache = db;
-    if (changed) {
-      saveDb(dbCache);
-    }
-    return dbCache;
-  } catch {
-    dbCache = createSeedDatabase();
-    saveDb(dbCache);
-    return dbCache;
-  }
+  dbCache = loadJsonDatabase();
+  saveDb(dbCache);
+  return dbCache;
 }
 
 export function saveDb(nextDb: FocusLedgerDatabase): void {
   ensureDirectories();
+  if (mongoCollection) {
+    const snapshot = structuredClone(nextDb);
+    const document = createMongoStateDocument(snapshot);
+    dbCache = nextDb;
+    const operation = mongoWriteQueue.catch(() => undefined).then(async () => {
+      await mongoCollection!.replaceOne({ _id: 'primary' }, document, { upsert: true });
+      mongoWriteError = null;
+    });
+    mongoWriteQueue = operation.catch((error) => {
+      mongoWriteError = error;
+    });
+    return;
+  }
+
   dbCache = nextDb;
   const tmpPath = `${DB_FILE}.${process.pid}.tmp`;
   fs.writeFileSync(tmpPath, JSON.stringify(nextDb, null, 2), 'utf8');
   fs.renameSync(tmpPath, DB_FILE);
 }
+
+export async function flushDatabaseWrites(): Promise<void> {
+  await mongoWriteQueue;
+  if (mongoWriteError) throw mongoWriteError;
+}
+
+export function getDatabaseProvider(): 'mongodb' | 'json' {
+  return mongoCollection ? 'mongodb' : 'json';
+}
+
+export async function pingDatabase(): Promise<void> {
+  if (mongoClient) {
+    await mongoClient.db(process.env.MONGODB_DB_NAME?.trim() || 'digital_system').command({ ping: 1 });
+  }
+}
+
+export const flushDatabaseWritesMiddleware: RequestHandler = (_req, res, next) => {
+  const originalEnd = res.end.bind(res);
+  let endStarted = false;
+
+  res.end = ((...args: unknown[]) => {
+    if (endStarted) return res;
+    endStarted = true;
+    void flushDatabaseWrites()
+      .then(() => originalEnd(...(args as Parameters<Response['end']>)))
+      .catch(() => {
+        console.error('database_write_failed');
+        if (res.headersSent) {
+          res.destroy();
+          return;
+        }
+        res.statusCode = 503;
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        originalEnd(JSON.stringify({ error: 'Database write failed. Please retry.' }));
+      });
+    return res;
+  }) as Response['end'];
+
+  next();
+};
 
 export function withTransaction<T>(mutator: (db: FocusLedgerDatabase) => T): T {
   const db = getDb();

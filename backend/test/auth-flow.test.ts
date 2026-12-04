@@ -11,7 +11,7 @@ process.env.CORS_ORIGINS = 'https://digital-system-seven.vercel.app';
 process.env.NODE_ENV = 'production';
 process.env.ADMIN_PASSCODE = '';
 
-const [{ default: express }, { getDb }, { createApiRouter }, http] = await Promise.all([
+const [{ default: express }, { flushDatabaseWritesMiddleware, getDb, initializeDatabase }, { createApiRouter }, http] = await Promise.all([
   import('express'),
   import('../server/db'),
   import('../server/routes'),
@@ -19,10 +19,12 @@ const [{ default: express }, { getDb }, { createApiRouter }, http] = await Promi
 ]);
 
 const app = express();
+await initializeDatabase();
 app.set('trust proxy', 1);
 app.use(http.securityHeaders());
 app.use(http.corsHeaders());
 app.use(express.json());
+app.use(flushDatabaseWritesMiddleware);
 getDb();
 app.use('/api', createApiRouter());
 app.use('/api', http.apiNotFoundHandler);
@@ -62,6 +64,10 @@ test('registration, login, refresh persistence, logout, CORS and role permission
   assert.equal(preflight.status, 204);
   assert.equal(preflight.headers.get('access-control-allow-origin'), origin);
   assert.equal(preflight.headers.get('access-control-allow-credentials'), 'true');
+
+  const health = await call('/api/health');
+  assert.equal(health.status, 200);
+  assert.equal((await health.json() as { database: string }).database, 'json');
 
   const missingRegistrationFields = await call('/api/auth/register', {
     method: 'POST',

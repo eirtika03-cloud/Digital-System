@@ -8,7 +8,7 @@ FocusLedger is a study planning and productivity app for students, with an admin
 - `backend/` contains the Express API, route modules, data access, and backend tests.
 - `shared/types.ts` contains TypeScript contracts shared by the API and UI.
 - The root `package.json` manages monorepo scripts and dependencies.
-- The current backend uses JSON file persistence and is designed for one server process.
+- The backend uses MongoDB Atlas when `MONGODB_URI` is set; local development can use the legacy JSON file store.
 
 ## Run locally
 
@@ -36,14 +36,15 @@ See `.env.example`. Configure secrets in the deployment environment and never co
 
 ## Deployment status
 
-The backend stores application data and hashed session records in JSON files. It requires one server process and persistent disk; multi-instance deployment still requires shared database/session storage, backups, monitoring, and further production hardening. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+The backend keeps an in-memory working copy for existing synchronous routes and persists it to MongoDB Atlas when configured. JSON files remain the local fallback and one-time migration source. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ### Separate Vercel frontend and Render backend
 
 - On Render, deploy the repository's backend with `npm install` as the build command and `npm start` as the start command. Render supplies `PORT`; the start script sets production mode.
+- Set `MONGODB_URI` on Render to your Atlas connection string and optionally set `MONGODB_DB_NAME` (defaults to `digital_system`). The existing JSON state is imported once only when the MongoDB `application_state` collection has no `primary` document.
 - The backend allows `https://digital-system-seven.vercel.app` by default. Set `CORS_ORIGINS` on Render only if you need to change it or allow additional exact origins (comma-separated, no trailing slashes).
 - The frontend defaults to `https://digital-system-feky.onrender.com`. If the backend URL changes, set `VITE_API_BASE_URL` on Vercel to the new Render service origin (no trailing slash), then redeploy the frontend.
 - The frontend appends its existing `/api/...` paths to `VITE_API_BASE_URL`. Leave it empty for local same-origin development.
-- Attach a Render persistent disk mounted at `/var/data` and set `FOCUSLEDGER_DATA_DIR=/var/data`. Startup copies the existing `data/focusledger.json` and report files to the disk if present.
+- Attach a Render persistent disk mounted at `/var/data` and set `FOCUSLEDGER_DATA_DIR=/var/data` if report downloads must persist across restarts. MongoDB stores account and study records.
 - Set `ADMIN_PASSCODE` in Render before enabling the admin portal. Production does not permit an unconfigured first-admin claim.
-- The backend uses JSON file storage, not MongoDB. Keep the Render service to one instance; the file store and rate limits are process-local.
+- Keep the Render service to one instance; the app uses an in-process working copy and process-local rate limits.

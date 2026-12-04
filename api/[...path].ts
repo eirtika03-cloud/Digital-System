@@ -1,5 +1,5 @@
 import express from 'express';
-import { getDb } from '../backend/server/db';
+import { flushDatabaseWritesMiddleware, initializeDatabase } from '../backend/server/db';
 import { apiErrorHandler, apiNotFoundHandler, corsHeaders, securityHeaders } from '../backend/server/http';
 import { createApiRouter } from '../backend/server/routes';
 
@@ -10,9 +10,16 @@ app.use(securityHeaders());
 app.use(corsHeaders());
 app.use(express.json({ limit: '1mb' }));
 
-// The JSON store is initialized in the function's writable temporary directory.
-getDb();
+app.use(async (_req, _res, next) => {
+  try {
+    await initializeDatabase();
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
 
+app.use(flushDatabaseWritesMiddleware);
 app.use('/api', createApiRouter());
 app.use('/api', apiNotFoundHandler);
 app.use('/api', apiErrorHandler);

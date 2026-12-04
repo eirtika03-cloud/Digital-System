@@ -3,13 +3,14 @@ import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createServer as createViteServer } from 'vite';
-import { getDb } from './server/db';
+import { flushDatabaseWritesMiddleware, initializeDatabase } from './server/db';
 import { createApiRouter } from './server/routes';
 import { apiErrorHandler, apiNotFoundHandler, corsHeaders, securityHeaders } from './server/http';
 
 const PORT = Number(process.env.PORT) || 3000;
 
 async function startServer() {
+  await initializeDatabase();
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
@@ -17,10 +18,8 @@ async function startServer() {
   app.use(corsHeaders());
   app.use(express.json({ limit: '1mb' }));
 
-  // Initialize persisted relational store on startup
-  getDb();
-
   // Mount API routes
+  app.use(flushDatabaseWritesMiddleware);
   app.use('/api', createApiRouter());
   app.use('/api', apiNotFoundHandler);
   app.use('/api', apiErrorHandler);
@@ -76,6 +75,7 @@ async function startServer() {
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start FocusLedger server:', err);
+  const safeErrorType = err instanceof Error ? err.name : 'UnknownError';
+  console.error('Failed to start FocusLedger server:', safeErrorType);
   process.exit(1);
 });

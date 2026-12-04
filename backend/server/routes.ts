@@ -14,6 +14,8 @@ import {
   DEFAULT_TENANT_ID,
   DbSubject,
   getDb,
+  getDatabaseProvider,
+  pingDatabase,
   recordAudit,
   REPORTS_DIR,
   seedNewStudentWorkspace,
@@ -197,8 +199,13 @@ export function createApiRouter(): Router {
   router.use('/admin/claim', adminLimiter);
 
   // Public health check
-  router.get('/health', (_req: Request, res: Response) => {
-    res.json({ status: 'ok', timestamp: new Date().toISOString() });
+  router.get('/health', async (_req: Request, res: Response) => {
+    try {
+      await pingDatabase();
+      res.json({ status: 'ok', database: getDatabaseProvider(), timestamp: new Date().toISOString() });
+    } catch {
+      res.status(503).json({ status: 'error', database: 'unavailable' });
+    }
   });
 
   // Session inspection
