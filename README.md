@@ -42,6 +42,6 @@ The current JSON store and in-memory sessions require one server process and loc
 
 - On Render, deploy the repository's backend with `npm install` as the build command and `npm start` as the start command.
 - The backend allows `https://digital-system-seven.vercel.app` by default. Set `CORS_ORIGINS` on Render only if you need to change it or allow additional exact origins (comma-separated, no trailing slashes).
-- Set `VITE_API_BASE_URL` on Vercel to the Render service origin, for example `https://your-service.onrender.com` (no trailing slash), then redeploy the frontend.
+- The frontend defaults to `https://digital-system-feky.onrender.com`. If the backend URL changes, set `VITE_API_BASE_URL` on Vercel to the new Render service origin (no trailing slash), then redeploy the frontend.
 - The frontend appends its existing `/api/...` paths to `VITE_API_BASE_URL`. Leave it empty for local same-origin development.
 - Configure persistent storage for the backend's `data/` directory on Render; account and study data are stored there.
