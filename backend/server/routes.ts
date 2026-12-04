@@ -22,7 +22,8 @@ import {
 import { createLearningRouter } from './learningRoutes';
 import { buildSmartScheduleForStudent } from './planner';
 import { resolvePrivateReportPath, writePrivateReportPdf } from './reports';
-import { AvailabilityWindow, BlockCadence, Difficulty, LedgerEntry, PriorityRule } from '../src/types';
+import { createRateLimiter } from './http';
+import { AvailabilityWindow, BlockCadence, Difficulty, LedgerEntry, PriorityRule } from '../../shared/types';
 
 function formatMins(mins: number): string {
   const safe = Math.max(0, Math.round(mins));
@@ -185,6 +186,15 @@ function buildStudentWorkspacePayload(studentId: string) {
 
 export function createApiRouter(): Router {
   const router = Router();
+
+  const signInLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, maxRequests: 20 });
+  const registrationLimiter = createRateLimiter({ windowMs: 60 * 60 * 1000, maxRequests: 10 });
+  const adminLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, maxRequests: 10 });
+  router.use('/auth/login', signInLimiter);
+  router.use('/auth/register', registrationLimiter);
+  router.use('/auth/demo', createRateLimiter({ windowMs: 15 * 60 * 1000, maxRequests: 30 }));
+  router.use('/admin/login', adminLimiter);
+  router.use('/admin/claim', adminLimiter);
 
   // Public health check
   router.get('/health', (_req: Request, res: Response) => {
@@ -618,13 +628,14 @@ export function createApiRouter(): Router {
 
       const newTasks = buildSmartScheduleForStudent({
         studentId,
+        tenantId: req.session!.tenantId || DEFAULT_TENANT_ID,
         subjects,
         topics,
         preferences: prefs,
         priorityRule: prefs.priorityRule,
         cadence: prefs.cadence,
         availability: prefs.availability,
-      }).map((t) => ({ ...t, tenantId: req.session!.tenantId || DEFAULT_TENANT_ID }));
+      });
 
       draft.studyTasks = [
         ...draft.studyTasks.filter((t) => t.studentId !== studentId),

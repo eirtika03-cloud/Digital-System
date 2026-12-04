@@ -37,7 +37,7 @@ import type {
   QuizQuestionResultDto,
   QuizResultDetailDto,
   QuizSummaryDto,
-} from '../src/types';
+} from '../../shared/types';
 
 function endOfTodayTimestamp(): number {
   const d = new Date();

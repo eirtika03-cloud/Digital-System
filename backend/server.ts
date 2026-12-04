@@ -5,12 +5,15 @@ import path from 'node:path';
 import { createServer as createViteServer } from 'vite';
 import { getDb } from './server/db';
 import { createApiRouter } from './server/routes';
+import { apiErrorHandler, apiNotFoundHandler, securityHeaders } from './server/http';
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 async function startServer() {
   const app = express();
+  app.disable('x-powered-by');
   app.set('trust proxy', 1);
+  app.use(securityHeaders());
   app.use(express.json({ limit: '1mb' }));
 
   // Initialize persisted relational store on startup
@@ -18,6 +21,8 @@ async function startServer() {
 
   // Mount API routes
   app.use('/api', createApiRouter());
+  app.use('/api', apiNotFoundHandler);
+  app.use('/api', apiErrorHandler);
 
   if (process.env.NODE_ENV === 'production') {
     const distDir = path.resolve(process.cwd(), 'dist');
@@ -32,6 +37,8 @@ async function startServer() {
     });
   } else {
     const vite = await createViteServer({
+      configFile: path.resolve(process.cwd(), 'frontend/vite.config.ts'),
+      root: path.resolve(process.cwd(), 'frontend'),
       plugins: [
         {
           name: 'disable-hmr-client-ws',

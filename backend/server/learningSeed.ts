@@ -2,7 +2,7 @@ import type {
   FlashcardRating,
   PracticeDifficulty,
   PracticeExerciseType,
-} from '../src/types';
+} from '../../shared/types';
 
 export interface DbQuiz {
   id: string;

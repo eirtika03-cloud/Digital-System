@@ -1,4 +1,4 @@
-import { AvailabilityWindow, BlockCadence, Difficulty, PriorityRule } from '../src/types';
+import { AvailabilityWindow, BlockCadence, Difficulty, PriorityRule } from '../../shared/types';
 import {
   DEFAULT_TENANT_ID,
   DbStudentPreferences,

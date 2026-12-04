@@ -6,7 +6,7 @@ import {
   BlockStatus,
   Difficulty,
   PriorityRule,
-} from '../src/types';
+} from '../../shared/types';
 import {
   createLearningSeedData,
   type DbFlashcard,

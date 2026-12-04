@@ -1,20 +1,39 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# FocusLedger
 
-# Run and deploy your AI Studio app
+FocusLedger is a study planning and productivity app for students, with an administrator portal and a Learning Zone.
 
-This contains everything you need to run your app locally.
+## Project structure
 
-View your app in AI Studio: https://ai.studio/apps/3ae3fc10-bfcf-447e-a931-f2f2815a8bbd
+- `frontend/` contains the React/Vite application, screens, design references, and static assets.
+- `backend/` contains the Express API, route modules, data access, and backend tests.
+- `shared/types.ts` contains TypeScript contracts shared by the API and UI.
+- The root `package.json` manages monorepo scripts and dependencies.
+- The current backend uses JSON file persistence and is designed for one server process.
 
-## Run Locally
+## Run locally
 
-**Prerequisites:**  Node.js
+Requirements: Node.js.
 
+1. Install dependencies: `npm install`
+2. Copy `.env.example` to `.env` and set any secrets needed for enabled integrations.
+3. Start the app: `npm run dev`
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+The server serves the frontend and API at `http://localhost:3000` by default. The demo workspace is available from the login screen.
+
+## Build and checks
+
+- `npm run build` builds the frontend into the root `dist/` directory.
+- `npm run lint` runs the TypeScript check.
+- `npm test` runs backend HTTP middleware tests.
+
+## Backend and API
+
+The Express API is mounted at `/api`. Its current routes and access groups are summarized in [docs/API_CONTRACT.md](docs/API_CONTRACT.md). Persistent project context, data shape, security notes, and pending production work live under `docs/`.
+
+## Environment
+
+See `.env.example`. Configure secrets in the deployment environment and never commit `.env` files. `ADMIN_PASSCODE` configures administrator login. `GEMINI_API_KEY` is only needed for Gemini-backed functionality.
+
+## Deployment status
+
+The current JSON store and in-memory sessions require one server process and local persistent disk. Shared durable database/session storage, backups, monitoring, and production hardening remain prerequisites for a scaled production deployment; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).

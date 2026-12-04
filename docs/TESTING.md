@@ -1,0 +1,3 @@
+# Testing
+
+`npm test` runs focused Node tests for HTTP security headers, rate limiting, and API error responses. `npm run lint` checks TypeScript and `npm run build` builds the frontend. The HTTP smoke check confirmed health (200), baseline headers, unknown API path (404 JSON), malformed JSON (400), and login throttling (429). Add focused automated coverage for authentication, tenant/owner isolation, learning result integrity, planner rules, and report downloads before production release. Signup/login/logout, demo flow, a student workspace mutation, admin access control, and report download still need end-to-end coverage.
