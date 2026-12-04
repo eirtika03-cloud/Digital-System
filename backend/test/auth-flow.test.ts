@@ -65,6 +65,18 @@ test('registration, login, refresh persistence, logout, CORS and role permission
   assert.equal(preflight.headers.get('access-control-allow-origin'), origin);
   assert.equal(preflight.headers.get('access-control-allow-credentials'), 'true');
 
+  const previewOrigin = 'https://digital-system-9lj2iqzre-digital-system1.vercel.app';
+  const previewPreflight = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'OPTIONS',
+    headers: {
+      Origin: previewOrigin,
+      'Access-Control-Request-Method': 'POST',
+      'Access-Control-Request-Headers': 'content-type,authorization,x-requested-with',
+    },
+  });
+  assert.equal(previewPreflight.status, 204);
+  assert.equal(previewPreflight.headers.get('access-control-allow-origin'), previewOrigin);
+
   const health = await call('/api/health');
   assert.equal(health.status, 200);
   assert.equal((await health.json() as { database: string }).database, 'json');

@@ -1,7 +1,7 @@
 const SESSION_STORAGE_KEY = 'focusledger.sessionToken';
 let memorySessionToken: string | null = null;
 const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || 'https://digital-system-feky.onrender.com'
+  import.meta.env.VITE_API_BASE_URL || 'https://digital-system-1.onrender.com'
 ).replace(/\/+$/, '');
 
 function resolveApiUrl(path: string): string {

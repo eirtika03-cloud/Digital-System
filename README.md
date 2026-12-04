@@ -43,7 +43,7 @@ The backend keeps an in-memory working copy for existing synchronous routes and 
 - On Render, deploy the repository's backend with `npm install` as the build command and `npm start` as the start command. Render supplies `PORT`; the start script sets production mode.
 - Set `MONGODB_URI` on Render to your Atlas connection string and optionally set `MONGODB_DB_NAME` (defaults to `digital_system`). The existing JSON state is imported once only when the MongoDB `application_state` collection has no `primary` document.
 - The backend allows `https://digital-system-seven.vercel.app` by default. Set `CORS_ORIGINS` on Render only if you need to change it or allow additional exact origins (comma-separated, no trailing slashes).
-- The frontend defaults to `https://digital-system-feky.onrender.com`. If the backend URL changes, set `VITE_API_BASE_URL` on Vercel to the new Render service origin (no trailing slash), then redeploy the frontend.
+- The frontend defaults to `https://digital-system-1.onrender.com`. If the backend URL changes, set `VITE_API_BASE_URL` on Vercel to the new Render service origin (no trailing slash), then redeploy the frontend.
 - The frontend appends its existing `/api/...` paths to `VITE_API_BASE_URL`. Leave it empty for local same-origin development.
 - Attach a Render persistent disk mounted at `/var/data` and set `FOCUSLEDGER_DATA_DIR=/var/data` if report downloads must persist across restarts. MongoDB stores account and study records.
 - Set `ADMIN_PASSCODE` in Render before enabling the admin portal. Production does not permit an unconfigured first-admin claim.

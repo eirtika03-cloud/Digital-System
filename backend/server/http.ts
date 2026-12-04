@@ -34,6 +34,7 @@ export function corsHeaders(): RequestHandler {
     .filter(Boolean);
   const allowedOrigins = new Set([
     'https://digital-system-seven.vercel.app',
+    'https://digital-system-9lj2iqzre-digital-system1.vercel.app',
     ...configuredOrigins,
   ]);
 
